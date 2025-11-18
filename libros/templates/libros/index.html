@@ -1,0 +1,16 @@
+{% extends 'master.html' %}
+{% block title %}New Book{% endblock %}
+{% block cuerpo %}
+<div>
+    <h3>Lista de libros disponibles</h3>
+    {%  for book in libros %}
+        <div style="border: 1px solid #000; padding: 10px; margin: 10px 0;">
+            <strong>{{ book.titulo }}</strong> por {{ book.autores }}<br>
+            ISBN: {{ book.isbn }}<br>
+            Publicado en: {{ book.anio_publicacion }}<br>
+            Eliminar
+        </div>
+    {% endfor %}
+    <a href="{% url 'nuevo_libro' %}" class="btn relative flex h-9 w-full items-center justify-center px-4 before:absolute before:inset-0 before:rounded-full before:bg-primary before:transition before:duration-300 hover:before:scale-105 active:duration-75 active:before:scale-95 sm:w-max">Nuevo libro</a>
+</div>
+{% endblock %}

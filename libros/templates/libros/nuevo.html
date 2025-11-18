@@ -1,0 +1,14 @@
+{% extends 'master.html' %}
+{% block title %}New Book{% endblock %}
+{% block cuerpo %}
+<div>
+    <h3>Nuevo libro</h3>
+    <form method="POST" action="{% url 'nuevo_libro' %}">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Guardar</button>
+        <button type="reset">Borrar</button>
+        <button type="button" onclick=window.location.href="{% url 'index_libro' %}" class="btn relative flex h-9 w-full items-center justify-center px-4 before:absolute before:inset-0 before:rounded-full before:bg-primary before:transition before:duration-300 hover:before:scale-105 active:duration-75 active:before:scale-95 sm:w-max">Volver</button>
+    </form>
+</div>
+{% endblock %}

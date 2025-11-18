@@ -1,0 +1,32 @@
+{% extends 'master.html' %}
+{% block title %}New Person{% endblock %}
+{% block cuerpo %}
+    <div>
+    <h3>Datos de una nueva persona</h3>
+<form method="POST" action="{% url 'nueva_persona' %}" name="fPersona">
+    {% csrf_token %}
+    <label for="nombres">Nombres: </label>
+    <input type="text" name="nombres" required id="nombres" /><br>
+    <label for="apellidos">Apellidos: </label>
+    <input type="text" name="apellidos" required id="apellidos" /><br>
+    <label for="ci">C.I.: </label>
+    <input type="number" name="ci" required id="ci" /><br>
+    <label for="fechaNacimiento">Fecha de Nacimiento: </label>
+    <input type="datetime" name="fechaNacimiento" required id="fechaNacimiento" /><br>
+    <label for="direccion">Dirección: </label>
+    <input type="text" name="direccion" value="" id="direccion"><br>
+    <label for="telefono">Telefono: </label>
+    <input type="number" name="telefono" id="telefono"><br>
+    <label for="username">Nombre de Usuario: </label>
+    <input type="text" name="username" id="username"><br>
+    <label for="email">Correo Electronico: </label>
+    <input type="email" name="email" id="email"><br>
+    <label for="password">Contraseña: </label>
+    <input type="password" name="password" id="password"><br>
+    <button type="submit">Guardar</button>
+    <button type="reset">Borrar</button>
+    <a href="{% url 'admin_index' %}" class="btn relative flex h-9 w-full items-center justify-center px-4 before:absolute before:inset-0 before:rounded-full before:bg-primary before:transition before:duration-300 hover:before:scale-105 active:duration-75 active:before:scale-95 sm:w-max">Volver</a>
+</form>
+    </div>
+
+{% endblock %}

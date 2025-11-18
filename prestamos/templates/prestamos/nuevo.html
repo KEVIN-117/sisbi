@@ -1,0 +1,17 @@
+{% extends 'master.html' %}
+{% block title %}Prestamos{% endblock %}
+{% block cuerpo %}
+<div style="--duration: 10s;" class="container-style relative w-[50vw] h-[50vh] mx-auto flex justify-center items-center flex-col mt-10 rounded-lg shadow-xl">
+    <h3 >Nuevo prestamo</h3>
+    <form method="POST" action="{% url 'nuevo_prestamo' %}">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <div class="flex flex-col gap-2 sm:flex-row sm:gap-4 mt-4">
+            <button type="submit" class="btn relative flex h-9 w-full items-center justify-center px-4 before:absolute before:inset-0 before:rounded-full before:bg-primary before:transition before:duration-300 hover:before:scale-105 active:duration-75 active:before:scale-95 sm:w-max">Guardar</button>
+        <button type="reset" class="btn relative flex h-9 w-full items-center justify-center px-4 before:absolute before:inset-0 before:rounded-full before:bg-primary before:transition before:duration-300 hover:before:scale-105 active:duration-75 active:before:scale-95 sm:w-max">Borrar</button>
+        <button type="button" onclick=window.location.href="{% url 'index_prestamo' %}"  class="btn relative flex h-9 w-full items-center justify-center px-4 before:absolute before:inset-0 before:rounded-full before:bg-primary before:transition before:duration-300 hover:before:scale-105 active:duration-75 active:before:scale-95 sm:w-max">Volver</button>
+
+        </div>
+        </form>
+</div>
+{% endblock %}

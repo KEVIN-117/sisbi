@@ -1,0 +1,30 @@
+{% extends 'master.html' %}
+{% block title %}Persona{% endblock %}
+{% block cuerpo %}
+    <h3>Hola personas</h3>
+    <hr>
+    Usted es {{ nombre }} y tiene {{ edad }} años<br>
+    <table border="1" align="center" width="90%">
+        <tr>
+            <th>Nro</th>
+            <th>Nombres</th>
+            <th>C.I.</th>
+            <th>Email</th>
+            <th>Opciones</th>
+        </tr>
+        {% for p in personas %}
+        <tr>
+            <td>{{ forloop.counter }}</td>
+            <td>{{ p.apellidos }} {{ p.nombres }}</td>
+            <td>{{ p.ci }}</td>
+            <td>{{ p.user.email }}</td>
+            <td>
+                <a href="{% url 'detalle_persona' p.id %}">Mostrar</a> | 
+                <a href="{% url 'editar_persona' p.id %}">Editar</a> |
+                Eliminar
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+    <a href="nuevapersona" class="btn relative flex h-9 w-full items-center justify-center px-4 before:absolute before:inset-0 before:rounded-full before:bg-primary before:transition before:duration-300 hover:before:scale-105 active:duration-75 active:before:scale-95 sm:w-max">Nueva persona</a>
+{% endblock %}
